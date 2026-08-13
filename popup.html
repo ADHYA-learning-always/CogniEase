@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>CogniEase</title>
+    <style>
+      body { margin: 0; padding: 16px; min-width: 280px; font-family: system-ui, -apple-system, sans-serif; color: #1a1a1a; }
+      button:focus, input:focus, select:focus { outline: 3px solid #1a73e8; outline-offset: 2px; }
+      .popup-header { display: flex; align-items: center; justify-content: space-between; margin-bottom: 20px; }
+      h1 { margin: 0; font-size: 16px; font-weight: 600; }
+      #settings-btn { all: unset; display: flex; align-items: center; justify-content: center; width: 32px; height: 32px; border-radius: 8px; font-size: 16px; cursor: pointer; color: #6b7280; }
+      #settings-btn:hover { background: #f3f4f6; color: #111827; }
+      #settings-panel { margin-bottom: 16px; padding-bottom: 16px; border-bottom: 1px solid #e5e7eb; }
+      #settings-panel.hidden { display: none; }
+      label { display: block; margin-bottom: 6px; font-size: 13px; font-weight: 600; color: #374151; }
+      input[type="password"], select { width: 100%; padding: 8px 10px; margin-bottom: 12px; border: 1px solid #d1d5db; border-radius: 8px; font-size: 13px; font-family: inherit; box-sizing: border-box; }
+      button.action-btn { width: 100%; padding: 10px 14px; border: none; border-radius: 8px; font-size: 14px; font-weight: 600; cursor: pointer; }
+      #save-key-btn { background: #f3f4f6; color: #111827; }
+      #save-key-btn:hover { background: #e5e7eb; }
+      
+      .main-view { display: flex; flex-direction: column; gap: 10px; padding: 8px 0 4px; }
+      .magic-btn { display: inline-flex; align-items: center; justify-content: center; gap: 8px; width: 100%; padding: 14px 24px; border: none; border-radius: 10px; font-size: 15px; font-weight: 600; cursor: pointer; box-shadow: 0 4px 14px rgba(0,0,0,0.15); color: #fff; }
+      #simplify-btn { background: #2563eb; }
+      #simplify-btn:hover:not(:disabled) { background: #1d4ed8; }
+      #extract-btn { background: #059669; }
+      #extract-btn:hover:not(:disabled) { background: #047857; }
+      .magic-btn:disabled { opacity: 0.75; cursor: not-allowed; box-shadow: none; }
+      #status { margin-top: 12px; font-size: 12px; color: #666; min-height: 16px; line-height: 1.4; text-align: center; }
+      .hint-box { margin-top: 16px; padding: 12px; background: #f8f9fa; border-radius: 8px; font-size: 12px; color: #5f6368; text-align: center; border: 1px dashed #dadce0; line-height: 1.5; }
+    </style>
+  </head>
+  <body>
+    <div class="popup-header">
+      <h1>CogniEase</h1>
+      <button id="settings-btn" type="button" aria-label="Settings" title="Settings">
+        <span aria-hidden="true">⚙️</span>
+      </button>
+    </div>
+
+    <div id="settings-panel" class="hidden">
+      <label for="api-key">Gemini API Key</label>
+      <input id="api-key" type="password" placeholder="Enter your Gemini API key" autocomplete="off" />
+      <button id="save-key-btn" class="action-btn" type="button">Save API Key</button>
+    </div>
+
+    <div class="main-view">
+      <label for="cognitive-profile" style="margin-bottom: 2px;">Cognitive Profile:</label>
+      <select id="cognitive-profile">
+        <option value="general">COGA Standard</option>
+        <option value="adhd">ADHD (Action & Structure)</option>
+        <option value="autism">Autism / IDD (Literal & Direct)</option>
+        <option value="dyslexia">Dyslexia (Simple Vocabulary)</option>
+        <option value="fatigue">BrainEase (Neurotypical / Mental Fatigue)</option>
+      </select>
+
+      <button id="simplify-btn" class="magic-btn" type="button">
+        <span aria-hidden="true">🪄</span> Simplify Text
+      </button>
+      <button id="extract-btn" class="magic-btn" type="button">
+        <span aria-hidden="true">📋</span> Extract Tasks
+      </button>
+    </div>
+
+    <div id="status" aria-live="polite"></div>
+
+    <div class="hint-box">
+      <strong>💡 Pro Tip:</strong> Hold <strong>Alt</strong> and highlight text on any page for an instant, simple definition!
+    </div>
+
+    <script src="popup.js"></script>
+  </body>
+</html>
